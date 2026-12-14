@@ -3,7 +3,6 @@ import 'package:keeptrack/src/common_widget/styled_card.dart';
 import 'package:keeptrack/src/common_widget/styled_text.dart';
 import 'package:keeptrack/src/constants/app_sizes.dart';
 import 'package:keeptrack/theme/theme.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 class SuccessCard extends StatelessWidget {
   const new({super.key});
@@ -16,7 +15,7 @@ class SuccessCard extends StatelessWidget {
           crossAxisAlignment: .start,
           children: [
             Icon(
-              Symbols.trophy,
+              Icons.emoji_events_outlined,
               color: AppColors.primaryAccent,
               size: Sizes.p24,
             ),

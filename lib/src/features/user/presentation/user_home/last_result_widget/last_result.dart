@@ -5,9 +5,10 @@ import 'package:keeptrack/src/common_widget/section_title.dart';
 import 'package:keeptrack/src/common_widget/styled_card.dart';
 import 'package:keeptrack/src/common_widget/styled_text.dart';
 import 'package:keeptrack/src/constants/app_sizes.dart';
-import 'package:keeptrack/src/features/user/domain/user.dart';
 import 'package:keeptrack/src/features/user/presentation/user_home/last_result_widget/lap_times_chart.dart';
 import 'package:keeptrack/theme/theme.dart';
+
+import '../../../domain/user.dart';
 
 class LastResult extends StatelessWidget {
   const LastResult(this.currentUser, {super.key});

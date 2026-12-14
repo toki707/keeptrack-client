@@ -3,7 +3,6 @@ import 'package:keeptrack/src/common_widget/styled_text.dart';
 import 'package:keeptrack/src/constants/app_sizes.dart';
 import 'package:keeptrack/src/features/circuit/domain/circuit.dart';
 import 'package:keeptrack/theme/theme.dart';
-import 'package:material_symbols_icons/material_symbols_icons.dart';
 
 class FavoriteCircuitCard extends StatelessWidget {
   const FavoriteCircuitCard({super.key, required this.circuit});
@@ -83,7 +82,7 @@ class FavoriteCircuitCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
-                        Symbols.laps,
+                        Icons.sports_score,
                         color: AppColors.primaryAccent,
                         size: Sizes.p20,
                       ),

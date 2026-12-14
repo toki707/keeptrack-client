@@ -75,7 +75,7 @@ ThemeData primaryTheme = ThemeData(
     brightness: Brightness.dark,
   ),
 
-  fontFamily: "Michroma",
+  fontFamily: "Exo2",
 
   scaffoldBackgroundColor: AppColors.scaffoldColor,
 );

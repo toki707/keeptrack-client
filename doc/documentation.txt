@@ -1106,3 +1106,29 @@ PASSAGE DE VSCODE (WEB) A ANDROID STUDIO (ANDROID)
 	navigateur. Sur Android il n'y a pas de navigateur entre l'appli et le serveur, donc il n'est
 	plus utile pour Android. Je l'ai quand même laissé pour pouvoir encore tester sur le Web si
 	besoin.
+	
+26.11.2026
+
+FIN DU SPRINT 3 : RECHERCHE D'IDÉE POUR LA SUITE
+
+	Mainteneant que la fin du sprint est arrivée il faut chercher à planifier la suite du projet.
+	et donc voici unr liste des élément que je pourrai ajouter pour pouvoir bonifier le produit:
+	
+	- avoir tous les circuits et toutes les voitures
+	- gestion de user avec firebase 
+	- déplacer la graphique de la page home sur la page de détaille d'une voiture sur un circuit (performance)
+		--> implique le développement de la page 
+	- avoir une page de configuration pour changer de settings sur l'app
+	- avoir une streak
+    - possiblment devoir passer à une nav bar sur le bas
+    - Pouvoir ajouter une performance sur un circuit
+
+	
+	- tout ce qui est dépendant de steam : 
+		- les succées
+		- si le jeu est en cours d'execution
+		- temps de jeu passé en total et sur les 2 dernière semaines
+		- date de la dernière fois joué au jeu
+		
+
+	
