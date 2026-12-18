@@ -64,6 +64,16 @@ class AppColors {
   static const Color objectifCardBorder = Color.fromARGB(31, 255, 255, 255);
   static const Color progressBackground = Color.fromARGB(26, 255, 255, 255);
 
+  static const Color headerStart = Color(0xFF000000);
+  static const Color headerEnd = Color(0xFF1B1B1B);
+  static const Color headerBorder = Color(0xFFC20000);
+  static const Color drawerBackground = Color(0xFF120303);
+  static const Color homeCardBackground = Color(0xC7000000);
+  static const Color homeCardBorder = Color(0xFFDA0000);
+  static const Color homePriorityBackground = Color(0xFF200101);
+  static const Color homeTargetRed = Color(0xFFFF4D4D);
+  static const Color homeDeltaGreen = Color(0xFF00E676);
+
   // graphique
   static const Color lapFaster = Color.fromARGB(105, 17, 255, 0);
   static const Color lapSlower = Color.fromARGB(115, 255, 1, 1);

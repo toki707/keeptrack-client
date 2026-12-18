@@ -15,7 +15,7 @@ class ObjectifCard extends StatelessWidget {
 
   VoiturePerformance? _trouverVoiturePerformance() {
     final performancesCircuit = performances.where(
-      (performance) => performance.circuit.name == objectif.circuit.name,
+      (performance) => performance.circuit.name == objectif.circuit?.name,
     );
     if (performancesCircuit.isEmpty) {
       return null;
@@ -23,7 +23,7 @@ class ObjectifCard extends StatelessWidget {
 
     final voitures = performancesCircuit.first.voitures.where(
       (voiturePerformance) =>
-          voiturePerformance.voiture.name == objectif.voiture.name,
+          voiturePerformance.voiture.name == objectif.voiture?.name,
     );
     if (voitures.isEmpty) {
       return null;
@@ -36,13 +36,13 @@ class ObjectifCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final voiturePerformance = _trouverVoiturePerformance();
 
-    if (voiturePerformance == null) {
+    if (voiturePerformance == null || objectif.tempsCible == null) {
       return StyledCard(
         padding: EdgeInsets.all(Sizes.p12),
         color: AppColors.objectifCardColor,
         borderColor: AppColors.objectifCardBorder,
         child: StyledText(
-          "Aucun temps enregistré a ${objectif.circuit.name}",
+          "Aucun temps enregistré a ${objectif.circuit?.name ?? objectif.libelle}",
           fontSize: Sizes.p12,
           color: AppColors.textMuted,
         ),
@@ -52,7 +52,7 @@ class ObjectifCard extends StatelessWidget {
     final meilleurTemps = voiturePerformance.meilleurTemps;
     final ecartMs =
         voiturePerformance.tempsEnMs(meilleurTemps) -
-        voiturePerformance.tempsEnMs(objectif.tempsCible);
+        voiturePerformance.tempsEnMs(objectif.tempsCible!);
     final progression = voiturePerformance.progressionObjectif(
       objectif,
       meilleurTemps,
@@ -83,7 +83,7 @@ class ObjectifCard extends StatelessWidget {
           ),
           gapH8,
           StyledText(
-            "Passer sous ${objectif.tempsCible} a ${objectif.circuit.name}",
+            objectif.libelle,
             maxLines: 2,
           ),
           gapH8,

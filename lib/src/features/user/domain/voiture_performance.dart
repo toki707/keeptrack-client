@@ -61,8 +61,12 @@ class VoiturePerformance {
   }
 
   double progressionObjectif(Objectif objectif, String meilleurTempsActuel) {
-    final depart = tempsEnMs(objectif.tempsDepart);
-    final cible = tempsEnMs(objectif.tempsCible);
+    if (objectif.tempsDepart == null || objectif.tempsCible == null) {
+      return 0.0;
+    }
+
+    final depart = tempsEnMs(objectif.tempsDepart!);
+    final cible = tempsEnMs(objectif.tempsCible!);
     final actuel = tempsEnMs(meilleurTempsActuel);
 
     if (depart <= cible) {
@@ -80,13 +84,17 @@ class VoiturePerformance {
     return (total / temps.length).round();
   }
 
+  int get deltaMeilleurVsMoyenneMs {
+    return tempsEnMs(meilleurTemps) - moyenneEnMs;
+  }
+
   int get indexMeilleurTemps {
     return temps.indexOf(meilleurTemps);
   }
 
   String formaterTemps(int ms) {
     final minutes = (ms / 60000).floor();
-    final secondes = ((ms % 60000) / 1000).round();
+    final secondes = (ms % 60000) ~/ 1000;
     final millisecondes = ms % 1000;
 
     return "$minutes:${secondes.toString().padLeft(2, '0')}.${millisecondes.toString().padLeft(3, '0')}";

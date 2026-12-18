@@ -28,6 +28,7 @@ List<User> testUsers = [
               name: "Mclaren P1",
               preview: "assets/images/cars/previews/ks_mclaren_p1.jpg",
               brand: "Mclaren",
+              classCar: "Hypercar",
             ),
             temps: ["1:31.245", "1:32.055", "1:31.789", "1:31.583"],
           ),
@@ -50,6 +51,7 @@ List<User> testUsers = [
               name: "Ferrari F2004",
               preview: "assets/images/cars/previews/ks_ferrari_f2004.jpg",
               brand: "Ferrari",
+              classCar: "F1",
             ),
             temps: ["1:42.987", "1:41.234", "1:43.501", "1:41.890"],
           ),
@@ -58,6 +60,9 @@ List<User> testUsers = [
     ],
     objectifs: [
       Objectif(
+        type: TypeObjectif.chrono,
+        titre: "Passer sous 1:41.000 à Spa",
+        estPrioritaire: true,
         circuit: Circuit(id: "2", name: "Spa"),
         voiture: Voiture(
           id: "2",
@@ -68,14 +73,16 @@ List<User> testUsers = [
         tempsDepart: "1:42.987",
       ),
       Objectif(
-        circuit: Circuit(id: "7", name: "Silverstone GP"),
-        voiture: Voiture(
-          id: "2",
-          name: "Ferrari F2004",
-          preview: "assets/images/cars/previews/ks_ferrari_f2004.jpg",
-        ),
-        tempsCible: "1:41.000",
-        tempsDepart: "1:42.987",
+        type: TypeObjectif.tours,
+        titre: "Boucler 25 tours à Monza",
+        circuit: Circuit(id: "1", name: "Monza"),
+        valeurCible: 25,
+      ),
+      Objectif(
+        type: TypeObjectif.voitures,
+        titre: "Piloter 3 Hypercars",
+        valeurCible: 3,
+        categorieVoiture: "Hypercar",
       ),
     ],
   ),

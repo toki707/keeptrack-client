@@ -4,52 +4,68 @@ import 'package:keeptrack/src/features/circuit/domain/circuit.dart';
 import 'package:keeptrack/theme/theme.dart';
 
 class MyAppBar extends StatelessWidget {
-  const new({super.key, this.circuit});
+  const MyAppBar({super.key, this.circuit, this.title});
 
   final Circuit? circuit;
+  final String? title;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.max,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: Sizes.p4),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (circuit != null)
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      IconButton(
-                        color: AppColors.textColor,
-                        onPressed: () => Navigator.of(context).maybePop(),
-                        icon: const Icon(Icons.arrow_back),
-                      ),
-                      const Expanded(child: SizedBox(width: 0)),
-                      Image.asset(
-                        "assets/images/keeptrack_icon.png",
-                        width: Sizes.p36,
-                      ),
-                    ],
-                  )
-                else
-                  Image.asset(
-                    "assets/images/KeepTrack_logo.png",
-                    width: Sizes.p180,
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [AppColors.headerStart, AppColors.headerEnd],
+        ),
+        borderRadius: const BorderRadius.vertical(
+          bottom: Radius.circular(Sizes.p20),
+        ),
+        border: Border.all(color: AppColors.headerBorder, width: 1),
+      ),
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: Sizes.p12,
+            vertical: Sizes.p8,
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              if (circuit != null)
+                IconButton(
+                  color: AppColors.textColor,
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  icon: const Icon(Icons.arrow_back),
+                )
+              else
+                Builder(
+                  builder: (context) => IconButton(
+                    color: AppColors.textColor,
+                    onPressed: () => Scaffold.of(context).openDrawer(),
+                    icon: const Icon(Icons.menu, size: Sizes.p28),
                   ),
-                const SizedBox(
-                  width: Sizes.p120,
-                  child: Divider(color: AppColors.dividerColor, thickness: 2),
                 ),
-              ],
-            ),
+              if (title != null)
+                Text(
+                  title!,
+                  style: const TextStyle(
+                    color: AppColors.textColor,
+                    fontSize: Sizes.p16,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.6,
+                  ),
+                ),
+              Image.asset(
+                "assets/images/keeptrack_icon.png",
+                height: Sizes.p32,
+              ),
+            ],
           ),
         ),
-      ],
+      ),
     );
   }
 }
